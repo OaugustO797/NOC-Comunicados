@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOC Comunicado</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e2d47;
+    --accent: #00d4ff;
+    --accent2: #ff6b35;
+    --green: #00ff9d;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --danger: #ff4444;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    padding: 24px 16px;
+    background-image:
+      radial-gradient(ellipse 80% 40% at 50% -10%, rgba(0,212,255,0.08) 0%, transparent 60%),
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(0,212,255,0.03) 39px, rgba(0,212,255,0.03) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(0,212,255,0.03) 39px, rgba(0,212,255,0.03) 40px);
+  }
+
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 36px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  header h1 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  header span {
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    margin-left: auto;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  @media (max-width: 640px) {
+    .layout { grid-template-columns: 1fr; }
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+  }
+
+  .panel-title {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .panel-title::before {
+    content: '';
+    display: inline-block;
+    width: 3px; height: 14px;
+    background: var(--accent);
+    border-radius: 2px;
+  }
+
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  input, textarea, select {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    padding: 10px 12px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    resize: vertical;
+  }
+
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(0,212,255,0.1);
+  }
+
+  textarea { min-height: 72px; }
+
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  /* Histórico */
+  .historico-panel {
+    grid-column: 1 / -1;
+  }
+
+  .hist-entry-form {
+    display: grid;
+    grid-template-columns: 140px 120px 1fr auto;
+    gap: 10px;
+    align-items: start;
+    margin-bottom: 16px;
+  }
+
+  @media (max-width: 640px) {
+    .hist-entry-form { grid-template-columns: 1fr 1fr; }
+    .hist-entry-form .hist-desc { grid-column: 1 / -1; }
+    .hist-entry-form .hist-add  { grid-column: 1 / -1; }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    border: none;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .btn-accent {
+    background: var(--accent);
+    color: #0a0e1a;
+  }
+
+  .btn-accent:hover {
+    background: #33ddff;
+    box-shadow: 0 0 16px rgba(0,212,255,0.4);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .btn-danger {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--danger);
+    padding: 6px 10px;
+    font-size: 0.75rem;
+  }
+
+  .btn-danger:hover { background: rgba(255,68,68,0.1); border-color: var(--danger); }
+
+  .hist-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .hist-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    animation: slideIn 0.2s ease;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hist-time {
+    color: var(--accent);
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-weight: 600;
+  }
+
+  .hist-text { color: var(--text); line-height: 1.4; flex: 1; }
+
+  /* Preview */
+  .preview-panel {
+    grid-column: 1 / -1;
+    border-color: rgba(0,212,255,0.2);
+  }
+
+  .preview-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .preview-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: var(--text);
+    min-height: 120px;
+  }
+
+  .preview-box .line-title { color: var(--accent); font-weight: 700; }
+  .preview-box .line-field { color: var(--text); }
+  .preview-box .line-hist-head { color: var(--accent2); font-weight: 600; }
+  .preview-box .line-hist { color: #94a3b8; }
+
+  .copy-feedback {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.72rem;
+    color: var(--green);
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .copy-feedback.show { opacity: 1; }
+
+  .divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+
+  .actions-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+
+  .empty-hist {
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    text-align: center;
+    padding: 16px;
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+  }
+
+  /* Base de Modelos */
+  .base-panel { grid-column: 1 / -1; border-color: rgba(255,107,53,0.25); }
+
+  .base-search-row {
+    display: grid;
+    grid-template-columns: 1fr 180px auto;
+    gap: 10px;
+    margin-bottom: 16px;
+    align-items: end;
+  }
+  @media (max-width: 640px) { .base-search-row { grid-template-columns: 1fr; } }
+
+  .modelo-list {
+    display: flex; flex-direction: column; gap: 8px;
+    max-height: 280px; overflow-y: auto; padding-right: 4px;
+  }
+  .modelo-list::-webkit-scrollbar { width: 4px; }
+  .modelo-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+  .modelo-item {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 12px 14px;
+    animation: slideIn 0.2s ease; transition: border-color 0.2s;
+  }
+  .modelo-item:hover { border-color: var(--accent2); }
+  .modelo-info { flex: 1; min-width: 0; }
+  .modelo-nome { font-size: 0.82rem; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .modelo-meta { font-size: 0.72rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; margin-top: 3px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .modelo-tag { background: rgba(0,212,255,0.08); border: 1px solid rgba(0,212,255,0.15); color: var(--accent); border-radius: 4px; padding: 1px 6px; font-size: 0.68rem; font-family: 'JetBrains Mono', monospace; }
+  .modelo-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+  .btn-load { background: rgba(255,107,53,0.12); border: 1px solid rgba(255,107,53,0.3); color: var(--accent2); padding: 6px 12px; font-size: 0.72rem; }
+  .btn-load:hover { background: rgba(255,107,53,0.22); border-color: var(--accent2); box-shadow: 0 0 10px rgba(255,107,53,0.2); }
+
+  .empty-base { color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; text-align: center; padding: 24px; border: 1px dashed rgba(255,107,53,0.2); border-radius: 8px; }
+
+  .panel-title-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+  .panel-title-row .panel-title { margin-bottom: 0; }
+
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: flex; align-items: center; justify-content: center; z-index: 100; animation: fadeIn 0.15s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px; width: 100%; max-width: 420px; margin: 16px; }
+  .modal h3 { font-size: 0.9rem; font-weight: 700; color: var(--accent2); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 20px; }
+  .modal-actions { display: flex; gap: 10px; margin-top: 20px; justify-content: flex-end; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="logo-dot"></div>
+    <h1>NOC · Comunicado</h1>
+    <span>Montador de Reporte</span>
+  </header>
+
+  <div class="layout">
+
+    <!-- Painel Esquerdo: Cabeçalho -->
+    <div class="panel">
+      <div class="panel-title">Cabeçalho</div>
+
+      <div class="row2">
+        <div class="form-group">
+          <label>Data</label>
+          <input type="date" id="data" oninput="atualizar()">
+        </div>
+        <div class="form-group">
+          <label>Hora</label>
+          <input type="time" id="hora" oninput="atualizar()">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Empresa</label>
+        <input type="text" id="empresa" placeholder="Nome da empresa" oninput="atualizar()">
+      </div>
+
+      <div class="form-group">
+        <label>Problema</label>
+        <textarea id="problema" placeholder="Descreva o problema identificado..." oninput="atualizar()"></textarea>
+      </div>
+    </div>
+
+    <!-- Painel Direito: Detalhes -->
+    <div class="panel">
+      <div class="panel-title">Detalhes</div>
+
+      <div class="row2">
+        <div class="form-group">
+          <label>Data Detecção</label>
+          <input type="date" id="detData" oninput="atualizar()">
+        </div>
+        <div class="form-group">
+          <label>Hora Detecção</label>
+          <input type="time" id="detHora" oninput="atualizar()">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Impacto</label>
+        <textarea id="impacto" placeholder="Quais sistemas/usuários estão sendo afetados?" oninput="atualizar()"></textarea>
+      </div>
+    </div>
+
+    <!-- Histórico -->
+    <div class="panel historico-panel">
+      <div class="panel-title">Histórico do Problema</div>
+
+      <div class="hist-entry-form">
+        <div class="form-group" style="margin:0">
+          <label>Data</label>
+          <input type="date" id="histDate">
+        </div>
+        <div class="form-group" style="margin:0">
+          <label>Hora</label>
+          <input type="time" id="histTime">
+        </div>
+        <div class="form-group hist-desc" style="margin:0">
+          <label>Descrição</label>
+          <input type="text" id="histTexto" placeholder="Ex: Equipes responsáveis acionadas para verificação." onkeydown="if(event.key==='Enter') adicionarHist()">
+        </div>
+        <div class="hist-add" style="padding-top:22px">
+          <button class="btn btn-accent" onclick="adicionarHist()">+ Add</button>
+        </div>
+      </div>
+
+      <div id="histList">
+        <div class="empty-hist">Nenhuma entrada ainda — adicione acima.</div>
+      </div>
+    </div>
+
+    <!-- Base de Modelos -->
+    <div class="panel base-panel">
+      <div class="panel-title-row">
+        <div class="panel-title" style="color: var(--accent2);">Base de Modelos</div>
+        <button class="btn btn-load" onclick="abrirSalvar()">💾 Salvar Atual</button>
+      </div>
+
+      <div class="base-search-row">
+        <div class="form-group" style="margin:0">
+          <label>Buscar por palavra-chave</label>
+          <input type="text" id="buscaKw" placeholder="Ex: queda, VPN, lentidão..." oninput="renderModelos()">
+        </div>
+        <div class="form-group" style="margin:0">
+          <label>Filtrar por empresa</label>
+          <input type="text" id="buscaEmp" placeholder="Nome da empresa..." oninput="renderModelos()">
+        </div>
+        <div style="padding-top:22px">
+          <button class="btn btn-ghost" onclick="limparBusca()">✕ Limpar</button>
+        </div>
+      </div>
+
+      <div id="modeloList">
+        <div class="empty-base">Nenhum modelo salvo ainda — salve o comunicado atual para começar.</div>
+      </div>
+    </div>
+
+    <!-- Preview -->
+    <div class="panel preview-panel">
+      <div class="preview-header">
+        <div class="panel-title" style="margin:0">Preview do Comunicado</div>
+        <span class="copy-feedback" id="copyFeedback">✓ Copiado!</span>
+      </div>
+
+      <div class="preview-box" id="preview">
+        Preencha os campos acima para gerar o comunicado...
+      </div>
+
+      <div class="actions-row">
+        <button class="btn btn-accent" onclick="copiar()">📋 Copiar Comunicado</button>
+        <button class="btn btn-ghost" onclick="limpar()">🗑 Limpar Tudo</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Modal Salvar Modelo -->
+<div class="modal-overlay" id="modalSalvar" style="display:none">
+  <div class="modal">
+    <h3>💾 Salvar como Modelo</h3>
+    <div class="form-group">
+      <label>Nome do Modelo</label>
+      <input type="text" id="modeloNome" placeholder="Ex: Queda VPN corporativa" onkeydown="if(event.key==='Enter') confirmarSalvar()">
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="fecharModal()">Cancelar</button>
+      <button class="btn btn-accent" onclick="confirmarSalvar()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let historico = [];
+
+  function agora() {
+    const d = new Date();
+    const ano = d.getFullYear();
+    const mes = String(d.getMonth()+1).padStart(2,'0');
+    const dia = String(d.getDate()).padStart(2,'0');
+    const h = String(d.getHours()).padStart(2,'0');
+    const m = String(d.getMinutes()).padStart(2,'0');
+    return { isoDate: `${ano}-${mes}-${dia}`, isoTime: `${h}:${m}` };
+  }
+
+  function formatarData(isoDate) {
+    if (!isoDate) return '00/00';
+    const [, mes, dia] = isoDate.split('-');
+    return `${dia}/${mes}`;
+  }
+
+  function formatarHora(isoTime) {
+    if (!isoTime) return '00h00';
+    return isoTime.replace(':', 'h');
+  }
+
+  // Pré-preenche data/hora atual
+  const now = agora();
+  document.getElementById('data').value = now.isoDate;
+  document.getElementById('hora').value = now.isoTime;
+  document.getElementById('detData').value = now.isoDate;
+  document.getElementById('detHora').value = now.isoTime;
+  document.getElementById('histDate').value = now.isoDate;
+  document.getElementById('histTime').value = now.isoTime;
+
+  function v(id) { return (document.getElementById(id).value || '').trim(); }
+
+  function atualizar() {
+    const data = formatarData(v('data'));
+    const hora = formatarHora(v('hora'));
+    const empresa = v('empresa') || 'XXX';
+    const problema = v('problema') || '';
+    const detData = formatarData(v('detData'));
+    const detHora = formatarHora(v('detHora'));
+    const impacto = v('impacto') || '';
+
+    let texto = `🖥️ Reporte Status Monitoramento - ${data} às ${hora}\n`;
+    texto += `🚨 Problema: ${problema}\n`;
+    texto += `🏘️ Empresa: ${empresa}\n`;
+    texto += `⏱️ Detecção ${detData} às ${detHora}\n`;
+    texto += `⚠️ Impacto: ${impacto}\n`;
+    texto += `🗃️ Histórico do problema:`;
+
+    if (historico.length === 0) {
+      texto += `\n`;
+    } else {
+      historico.forEach(h => {
+        texto += `\n${h.dt} - ${h.texto}`;
+      });
+    }
+
+    document.getElementById('preview').textContent = texto;
+  }
+
+  function adicionarHist() {
+    const date = v('histDate');
+    const time = v('histTime');
+    const txt = document.getElementById('histTexto').value.trim();
+    if (!date || !time || !txt) return;
+
+    const dt = `${formatarData(date)} às ${formatarHora(time)}`;
+    historico.push({ dt, texto: txt });
+    document.getElementById('histTexto').value = '';
+    // Atualiza hora do histórico para agora
+    const now = agora();
+    document.getElementById('histDate').value = now.isoDate;
+    document.getElementById('histTime').value = now.isoTime;
+    renderHist();
+    atualizar();
+  }
+
+  function removerHist(idx) {
+    historico.splice(idx, 1);
+    renderHist();
+    atualizar();
+  }
+
+  function renderHist() {
+    const el = document.getElementById('histList');
+    if (historico.length === 0) {
+      el.innerHTML = '<div class="empty-hist">Nenhuma entrada ainda — adicione acima.</div>';
+      return;
+    }
+    el.innerHTML = '<ul class="hist-list">' +
+      historico.map((h, i) => `
+        <li class="hist-item">
+          <span class="hist-time">${h.dt}</span>
+          <span class="hist-text">${h.texto}</span>
+          <button class="btn btn-danger" onclick="removerHist(${i})">✕</button>
+        </li>
+      `).join('') +
+      '</ul>';
+  }
+
+  function copiar() {
+    const texto = document.getElementById('preview').textContent;
+    if (texto.startsWith('Preencha')) return;
+    navigator.clipboard.writeText(texto).then(() => {
+      const fb = document.getElementById('copyFeedback');
+      fb.classList.add('show');
+      setTimeout(() => fb.classList.remove('show'), 2000);
+    });
+  }
+
+  function limpar() {
+    ['problema','impacto','histTexto'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    document.getElementById('empresa').value = '';
+    const now = agora();
+    document.getElementById('data').value = now.isoDate;
+    document.getElementById('hora').value = now.isoTime;
+    document.getElementById('detData').value = now.isoDate;
+    document.getElementById('detHora').value = now.isoTime;
+    document.getElementById('histDate').value = now.isoDate;
+    document.getElementById('histTime').value = now.isoTime;
+    historico = [];
+    renderHist();
+    atualizar();
+  }
+
+  atualizar();
+
+  // ── BASE DE MODELOS ──────────────────────────────────────
+
+  function carregarModelos() {
+    try { return JSON.parse(localStorage.getItem('noc_modelos') || '[]'); }
+    catch { return []; }
+  }
+
+  function salvarModelos(lista) {
+    localStorage.setItem('noc_modelos', JSON.stringify(lista));
+  }
+
+  function abrirSalvar() {
+    const emp = v('empresa');
+    const prob = v('problema');
+    if (!emp && !prob) { alert('Preencha ao menos Empresa ou Problema antes de salvar.'); return; }
+    document.getElementById('modeloNome').value = prob ? prob.substring(0, 40) : emp;
+    document.getElementById('modalSalvar').style.display = 'flex';
+    setTimeout(() => document.getElementById('modeloNome').select(), 50);
+  }
+
+  function fecharModal() {
+    document.getElementById('modalSalvar').style.display = 'none';
+  }
+
+  function confirmarSalvar() {
+    const nome = document.getElementById('modeloNome').value.trim();
+    if (!nome) return;
+
+    const modelo = {
+      id: Date.now(),
+      nome,
+      empresa: v('empresa'),
+      problema: v('problema'),
+      impacto: v('impacto'),
+      criadoEm: new Date().toLocaleDateString('pt-BR')
+    };
+
+    const lista = carregarModelos();
+    lista.unshift(modelo);
+    salvarModelos(lista);
+    fecharModal();
+    renderModelos();
+
+    // Feedback
+    const fb = document.getElementById('copyFeedback');
+    fb.textContent = '✓ Modelo salvo!';
+    fb.classList.add('show');
+    setTimeout(() => { fb.classList.remove('show'); fb.textContent = '✓ Copiado!'; }, 2000);
+  }
+
+  function carregarModelo(id) {
+    const lista = carregarModelos();
+    const m = lista.find(x => x.id === id);
+    if (!m) return;
+
+    const n = agora();
+    document.getElementById('data').value = n.isoDate;
+    document.getElementById('hora').value = n.isoTime;
+    document.getElementById('detData').value = n.isoDate;
+    document.getElementById('detHora').value = n.isoTime;
+    document.getElementById('histDate').value = n.isoDate;
+    document.getElementById('histTime').value = n.isoTime;
+    document.getElementById('empresa').value = m.empresa || '';
+    document.getElementById('problema').value = m.problema || '';
+    document.getElementById('impacto').value = m.impacto || '';
+
+    historico = [];
+    renderHist();
+    atualizar();
+
+    // Scroll suave pro topo
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function excluirModelo(id) {
+    const lista = carregarModelos().filter(x => x.id !== id);
+    salvarModelos(lista);
+    renderModelos();
+  }
+
+  function limparBusca() {
+    document.getElementById('buscaKw').value = '';
+    document.getElementById('buscaEmp').value = '';
+    renderModelos();
+  }
+
+  function renderModelos() {
+    const kw = (document.getElementById('buscaKw').value || '').toLowerCase().trim();
+    const emp = (document.getElementById('buscaEmp').value || '').toLowerCase().trim();
+    const el = document.getElementById('modeloList');
+    let lista = carregarModelos();
+
+    if (kw) lista = lista.filter(m =>
+      (m.nome || '').toLowerCase().includes(kw) ||
+      (m.problema || '').toLowerCase().includes(kw) ||
+      (m.impacto || '').toLowerCase().includes(kw)
+    );
+    if (emp) lista = lista.filter(m =>
+      (m.empresa || '').toLowerCase().includes(emp)
+    );
+
+    if (lista.length === 0) {
+      el.innerHTML = '<div class="empty-base">' +
+        (kw || emp ? 'Nenhum modelo encontrado para essa busca.' : 'Nenhum modelo salvo ainda — salve o comunicado atual para começar.') +
+        '</div>';
+      return;
+    }
+
+    el.innerHTML = '<div class="modelo-list">' +
+      lista.map(m => `
+        <div class="modelo-item">
+          <div class="modelo-info">
+            <div class="modelo-nome">${m.nome}</div>
+            <div class="modelo-meta">
+              ${m.empresa ? `<span class="modelo-tag">🏘️ ${m.empresa}</span>` : ''}
+              <span>Salvo em ${m.criadoEm}</span>
+              ${m.problema ? `<span style="color:#94a3b8; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:260px">${m.problema.substring(0,60)}${m.problema.length>60?'…':''}</span>` : ''}
+            </div>
+          </div>
+          <div class="modelo-actions">
+            <button class="btn btn-load" onclick="carregarModelo(${m.id})">↩ Usar</button>
+            <button class="btn btn-danger" onclick="excluirModelo(${m.id})">✕</button>
+          </div>
+        </div>
+      `).join('') +
+      '</div>';
+  }
+
+  // Fecha modal ao clicar fora
+  document.getElementById('modalSalvar').addEventListener('click', function(e) {
+    if (e.target === this) fecharModal();
+  });
+
+  renderModelos();
+</script>
+</body>
+</html>
